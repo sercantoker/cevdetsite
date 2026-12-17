@@ -3,18 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cevdet.hsk.sk — Bakım Modu</title>
+  <title>31 Cİ CEVDET</title>
   <style>
-    :root {
-      --bg: #0b0f14;
-      --card: #121821;
-      --border: #243041;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #3fb950;
-      --accent-glow: rgba(63, 185, 80, 0.25);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,129 +16,129 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(63, 185, 80, 0.08), transparent 35%),
-        radial-gradient(circle at 80% 80%, rgba(56, 139, 253, 0.08), transparent 35%),
-        var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 24px;
+      background-color: #050508;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Arial Black", Impact, sans-serif;
+      position: relative;
     }
 
-    .card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(63, 185, 80, 0.1);
-      border: 1px solid rgba(63, 185, 80, 0.3);
-      margin-bottom: 24px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
+    /* Arka planda hareketli neon ışık küreleri */
+    .orb {
+      position: absolute;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-      animation: pulse 1.8s infinite ease-in-out;
+      filter: blur(110px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: float 10s ease-in-out infinite alternate;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.55; }
+    .orb-1 {
+      width: 45vw;
+      height: 45vw;
+      max-width: 550px;
+      max-height: 550px;
+      background: #ff007f;
+      top: -10%;
+      left: -10%;
+    }
+
+    .orb-2 {
+      width: 45vw;
+      height: 45vw;
+      max-width: 550px;
+      max-height: 550px;
+      background: #00f0ff;
+      bottom: -10%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 35vw;
+      height: 35vw;
+      max-width: 400px;
+      max-height: 400px;
+      background: #7b2cbf;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulseOrb 6s ease-in-out infinite alternate;
+    }
+
+    /* Hafif ızgara dokusu */
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
     }
 
     h1 {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: clamp(3rem, 11vw, 10rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      padding: 20px;
+      user-select: none;
+      text-transform: uppercase;
+      background: linear-gradient(
+        90deg,
+        #ff007f,
+        #ffbe0b,
+        #00f5d4,
+        #00bbf9,
+        #9b5de5,
+        #ff007f
+      );
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation:
+        shine 4s linear infinite,
+        glow 2.5s ease-in-out infinite alternate;
     }
 
-    p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.65;
-      margin-bottom: 28px;
+    @keyframes shine {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
     }
 
-    .domain {
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 24px;
+    @keyframes glow {
+      from {
+        filter: drop-shadow(0 0 18px rgba(255, 0, 127, 0.55))
+                drop-shadow(0 0 40px rgba(0, 240, 255, 0.25));
+      }
+      to {
+        filter: drop-shadow(0 0 32px rgba(0, 245, 212, 0.7))
+                drop-shadow(0 0 65px rgba(155, 93, 229, 0.45));
+      }
     }
 
-    .bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
     }
 
-    .bar-fill {
-      width: 40%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      animation: slide 2s infinite linear;
-    }
-
-    @keyframes slide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(350%); }
-    }
-
-    footer {
-      font-size: 12px;
-      color: var(--muted);
+    @keyframes pulseOrb {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.35; }
+      100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge">
-      <span class="dot"></span>
-      Bakım Modu
-    </div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid"></div>
 
-    <h1>Yakında Yayındayız</h1>
-    <p>
-      Sitemiz şu anda bakım ve hazırlık aşamasındadır. En kısa sürede yeni içeriğimizle tekrar burada olacağız.
-    </p>
-
-    <div class="domain">cevdet.hsk.sk</div>
-
-    <div class="bar" aria-hidden="true">
-      <div class="bar-fill"></div>
-    </div>
-
-    <footer>&copy; <span id="year"></span> cevdet.hsk.sk — Tüm hakları saklıdır.</footer>
-  </main>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <h1>31 Cİ CEVDET</h1>
 </body>
 </html>
